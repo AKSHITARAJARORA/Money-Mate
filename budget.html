@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Budget Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="flex items-center space-x-2">
+                <i class="fas fa-arrow-left text-gray-300"></i>
+                <span class="text-gray-300">Back to Dashboard</span>
+            </a>
+            <h1 class="text-xl font-bold gradient-text">Weekly Budget Planner</h1>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="glass-effect p-6 rounded-2xl mb-8">
+            <h2 class="text-2xl font-bold mb-4">Create Your Weekly Budget</h2>
+            
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-400 mb-2">Weekly Income</label>
+                    <input type="number" id="weeklyIncome" placeholder="Enter amount" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">Savings Goal (%)</label>
+                    <input type="number" id="savingsPercent" placeholder="e.g., 20" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400">
+                </div>
+            </div>
+            
+            <button class="btn-primary w-full py-3 rounded-lg" onclick="calculateBudget()">
+                <i class="fas fa-calculator mr-2"></i>Calculate Budget
+            </button>
+        </div>
+
+        <div id="budgetResults" class="glass-effect p-6 rounded-2xl mb-8 hidden">
+            <h3 class="text-xl font-semibold mb-4">Your Weekly Budget Plan</h3>
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-green-400" id="savingsAmount">$0</p>
+                    <p class="text-gray-400">Savings</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-blue-400" id="spendingAmount">$0</p>
+                    <p class="text-gray-400">Spending Money</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-purple-400" id="totalIncome">$0</p>
+                    <p class="text-gray-400">Total Income</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect p-6 rounded-2xl">
+            <h3 class="text-xl font-semibold mb-4">Expense Tracker</h3>
+            
+            <div class="mb-4">
+                <input type="text" id="expenseName" placeholder="Expense name" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400 mb-2">
+                <input type="number" id="expenseAmount" placeholder="Amount" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400">
+                <button class="btn-primary w-full py-3 rounded-lg mt-2" onclick="addExpense()">
+                    <i class="fas fa-plus mr-2"></i>Add Expense
+                </button>
+            </div>
+
+            <div id="expensesList" class="space-y-2">
+                <div class="flex justify-between items-center glass-effect p-3 rounded">
+                    <span>Lunch</span>
+                    <span class="text-red-400">-$12.50</span>
+                </div>
+                <div class="flex justify-between items-center glass-effect p-3 rounded">
+                    <span>Entertainment</span>
+                    <span class="text-red-400">-$25.00</span>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-3 mt-3">
+                <div class="flex justify-between">
+                    <span>Total Expenses:</span>
+                    <span class="text-red-400" id="totalExpenses">-$37.50</span>
+                </div>
+                <div class="flex justify-between mt-2">
+                    <span>Remaining:</span>
+                    <span class="text-green-400" id="remainingBudget">$62.50</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let expenses = [
+            { name: 'Lunch', amount: 12.50 },
+            { name: 'Entertainment', amount: 25.00 }
+        ];
+        let totalExpenses = 37.50;
+
+        function calculateBudget() {
+            const income = parseFloat(document.getElementById('weeklyIncome').value);
+            const savingsPercent = parseFloat(document.getElementById('savingsPercent').value);
+            
+            if (income && savingsPercent) {
+                const savings = (income * savingsPercent / 100).toFixed(2);
+                const spending = (income - savings).toFixed(2);
+                
+                document.getElementById('savingsAmount').textContent = '$' + savings;
+                document.getElementById('spendingAmount').textContent = '$' + spending;
+                document.getElementById('totalIncome').textContent = '$' + income;
+                
+                document.getElementById('budgetResults').classList.remove('hidden');
+                
+                // Update remaining budget
+                updateRemainingBudget(spending);
+            }
+        }
+
+        function addExpense() {
+            const name = document.getElementById('expenseName').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            
+            if (name && amount) {
+                expenses.push({ name, amount });
+                totalExpenses += amount;
+                
+                updateExpensesList();
+                
+                // Clear form
+                document.getElementById('expenseName').value = '';
+                document.getElementById('expenseAmount').value = '';
+            }
+        }
+
+        function updateExpensesList() {
+            const expensesList = document.getElementById('expensesList');
+            expensesList.innerHTML = '';
+            
+            expenses.forEach(expense => {
+                const expenseElement = document.createElement('div');
+                expenseElement.className = 'flex justify-between items-center glass-effect p-3 rounded';
+                expenseElement.innerHTML = `
+                    <span>${expense.name}</span>
+                    <span class="text-red-400">-$${expense.amount.toFixed(2)}</span>
+                `;
+                expensesList.appendChild(expenseElement);
+            });
+            
+            document.getElementById('totalExpenses').textContent = '-$' + totalExpenses.toFixed(2);
+            
+            // Update remaining budget if budget is calculated
+            const spendingAmount = document.getElementById('spendingAmount').textContent.replace('$', '');
+            if (spendingAmount !== '$0') {
+                updateRemainingBudget(parseFloat(spendingAmount));
+            }
+        }
+
+        function updateRemainingBudget(spendingAmount) {
+            const remaining = spendingAmount - totalExpenses;
+            document.getElementById('remainingBudget').textContent = '$' + remaining.toFixed(2);
+            
+            if (remaining < 0) {
+                document.getElementById('remainingBudget').classList.add('text-red-400');
+                document.getElementById('remainingBudget').classList.remove('text-green-400');
+            } else {
+                document.getElementById('remainingBudget').classList.add('text-green-400');
+                document.getElementById('remainingBudget').classList.remove('text-red-400');
+            }
+        }
+
+        // Initialize expenses list
+        updateExpensesList();
+    </script>
+</body>
+</html>

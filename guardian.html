@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Parent/Guardian Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="flex items-center space-x-2">
+                <i class="fas fa-arrow-left text-gray-300"></i>
+                <span class="text-gray-300">Back to Dashboard</span>
+            </a>
+            <h1 class="text-xl font-bold gradient-text">Parent/Guardian Portal</h1>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-8">Monitor Your Teen's Progress</h2>
+        
+        <div class="glass-effect p-6 rounded-2xl mb-8">
+            <h3 class="text-xl font-semibold mb-4">Teen's Name: Alex Johnson</h3>
+            <p class="text-gray-400 mb-4">Current Level: 2 Financial Explorer</p>
+            <p class="text-gray-400 mb-4">Total Savings: $250</p>
+            <p class="text-gray-400 mb-4">Modules Completed: 3</p>
+            <p class="text-gray-400 mb-4">Active Gigs: 1</p>
+        </div>
+
+        <div class="glass-effect p-6 rounded-2xl">
+            <h3 class="text-xl font-semibold mb-4">Recent Activities</h3>
+            <ul class="space-y-2 text-gray-400">
+                <li>• Completed "Budgeting Basics" module</li>
+                <li>• Applied for "Math Tutoring" gig</li>
+                <li>• Set a savings goal of $500</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

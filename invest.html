@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Investment Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .stock-up {
+            color: #10b981;
+        }
+        
+        .stock-down {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="flex items-center space-x-2">
+                <i class="fas fa-arrow-left text-gray-300"></i>
+                <span class="text-gray-300">Back to Dashboard</span>
+            </a>
+            <h1 class="text-xl font-bold gradient-text">Investment Simulator</h1>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="glass-effect p-6 rounded-2xl mb-8 text-center">
+            <h2 class="text-2xl font-bold mb-4">Virtual Investment Portfolio</h2>
+            <p class="text-3xl font-bold text-green-400 mb-2">$1,000.00</p>
+            <p class="text-gray-400">Starting virtual balance</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="glass-effect p-6 rounded-2xl">
+                <h3 class="text-xl font-semibold mb-4">Available Stocks</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span>TECH Corp (TECH)</span>
+                        <span class="stock-up">$150.25 ↗</span>
+                        <button class="btn-primary px-3 py-1 rounded text-sm" onclick="buyStock('TECH', 150.25)">
+                            Buy
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Green Energy (GREEN)</span>
+                        <span class="stock-up">$45.75 ↗</span>
+                        <button class="btn-primary px-3 py-1 rounded text-sm" onclick="buyStock('GREEN', 45.75)">
+                            Buy
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Fast Food Inc (FAST)</span>
+                        <span class="stock-down">$88.50 ↘</span>
+                        <button class="btn-primary px-3 py-1 rounded text-sm" onclick="buyStock('FAST', 88.50)">
+                            Buy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-effect p-6 rounded-2xl">
+                <h3 class="text-xl font-semibold mb-4">Your Portfolio</h3>
+                <div id="portfolio" class="space-y-3">
+                    <div class="text-center text-gray-400">
+                        <p>No investments yet</p>
+                        <p class="text-sm">Buy stocks to start building your portfolio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect p-6 rounded-2xl">
+            <h3 class="text-xl font-semibold mb-4">Investment Tips</h3>
+            <ul class="space-y-2 text-gray-400">
+                <li>• Diversify your investments across different sectors</li>
+                <li>• Invest for the long term rather than trying to time the market</li>
+                <li>• Only invest money you can afford to lose (in real life)</li>
+                <li>• Research companies before investing</li>
+                <li>• Consider index funds for broader market exposure</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let portfolio = [];
+        let balance = 1000;
+
+        function buyStock(symbol, price) {
+            const shares = prompt(`How many shares of ${symbol} would you like to buy at $${price}?`);
+            
+            if (shares && !isNaN(shares)) {
+                const totalCost = shares * price;
+                
+                if (totalCost > balance) {
+                    alert('Not enough virtual funds!');
+                    return;
+                }
+                
+                balance -= totalCost;
+                portfolio.push({ symbol, shares: parseInt(shares), price });
+                
+                updatePortfolio();
+                alert(`Bought ${shares} shares of ${symbol} for $${totalCost}`);
+            }
+        }
+
+        function updatePortfolio() {
+            const portfolioDiv = document.getElementById('portfolio');
+            portfolioDiv.innerHTML = '';
+            
+            if (portfolio.length === 0) {
+                portfolioDiv.innerHTML = `
+                    <div class="text-center text-gray-400">
+                        <p>No investments yet</p>
+                        <p class="text-sm">Buy stocks to start building your portfolio</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            portfolio.forEach(stock => {
+                const stockElement = document.createElement('div');
+                stockElement.className = 'flex justify-between items-center';
+                stockElement.innerHTML = `
+                    <span>${stock.symbol}</span>
+                    <span>${stock.shares} shares @ $${stock.price}</span>
+                    <button class="text-red-400 text-sm" onclick="sellStock('${stock.symbol}')">
+                        <i class="fas fa-trash mr-1"></i>Sell
+                    </button>
+                `;
+                portfolioDiv.appendChild(stockElement);
+            });
+            
+            portfolioDiv.innerHTML += `
+                <div class="border-t border-white/20 pt-3 mt-3">
+                    <div class="flex justify-between">
+                        <span>Remaining Balance:</span>
+                        <span class="text-green-400">$${balance.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sellStock(symbol) {
+            const stock = portfolio.find(s => s.symbol === symbol);
+            if (stock) {
+                const salePrice = stock.price * (Math.random() > 0.5 ? 1.1 : 0.9); // Random price change
+                const saleAmount = stock.shares * salePrice;
+                
+                balance += saleAmount;
+                portfolio = portfolio.filter(s => s.symbol !== symbol);
+                
+                updatePortfolio();
+                alert(`Sold ${stock.shares} shares of ${symbol} for $${saleAmount.toFixed(2)}`);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Welcome</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4">
+    <div class="glass-effect p-8 rounded-3xl w-full max-w-md">
+        <div class="text-center mb-8">
+            <i class="fas fa-coins text-4xl gradient-text mb-4"></i>
+            <h1 class="text-3xl font-bold gradient-text">MoneyMate</h1>
+            <p class="text-gray-300 mt-2">Your financial literacy companion</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="glass-effect p-4 rounded-xl">
+                <input type="email" placeholder="Email" class="w-full bg-transparent border-none text-white placeholder-gray-400 mb-4 p-2">
+                <input type="password" placeholder="Password" class="w-full bg-transparent border-none text-white placeholder-gray-400 p-2">
+            </div>
+
+            <button class="btn-primary w-full py-3 rounded-xl font-semibold" onclick="login()">
+                <i class="fas fa-sign-in-alt mr-2"></i>Login
+            </button>
+
+            <div class="text-center">
+                <p class="text-gray-400">or</p>
+                <button class="glass-effect w-full py-3 rounded-xl font-semibold border border-white/20 mt-2">
+                    <i class="fab fa-google mr-2"></i>Continue with Google
+                </button>
+            </div>
+
+            <div class="text-center mt-6">
+                <a href="#" class="text-blue-300 hover:underline">Create Account</a>
+                <span class="text-gray-400 mx-2">•</span>
+                <a href="#" class="text-blue-300 hover:underline">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            // Simulate login
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('username', 'Teen User');
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

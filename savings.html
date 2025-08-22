@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Savings Goals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            height: 8px;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="flex items-center space-x-2">
+                <i class="fas fa-arrow-left text-gray-300"></i>
+                <span class="text-gray-300">Back to Dashboard</span>
+            </a>
+            <h1 class="text-xl font-bold gradient-text">Savings Goals</h1>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="glass-effect p-6 rounded-2xl mb-8">
+            <h2 class="text-2xl font-bold mb-4">Set and Track Your Savings Goals</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <input type="text" id="goalName" placeholder="Goal name" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400 mb-2">
+                    <input type="number" id="goalAmount" placeholder="Target amount ($)" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400">
+                </div>
+                <div>
+                    <input type="number" id="currentAmount" placeholder="Current amount ($)" class="w-full glass-effect p-3 rounded-lg border-none text-white placeholder-gray-400 mb-2">
+                    <button class="btn-primary w-full py-3 rounded-lg" onclick="createGoal()">
+                        <i class="fas fa-plus mr-2"></i>Create Goal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="goalsContainer" class="space-y-4">
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">New Laptop</h3>
+                    <span class="text-green-400 font-bold">$250/$800</span>
+                </div>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 31%"></div>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-sm text-gray-400">31% complete</span>
+                    <button class="text-blue-300 text-sm" onclick="addToGoal('New Laptop')">
+                        <i class="fas fa-plus-circle mr-1"></i>Add Money
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Emergency Fund</h3>
+                    <span class="text-green-400 font-bold">$500/$1000</span>
+                </div>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-sm text-gray-400">50% complete</span>
+                    <button class="text-blue-300 text-sm" onclick="addToGoal('Emergency Fund')">
+                        <i class="fas fa-plus-circle mr-1"></i>Add Money
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createGoal() {
+            const name = document.getElementById('goalName').value;
+            const target = document.getElementById('goalAmount').value;
+            const current = document.getElementById('currentAmount').value || 0;
+
+            if (name && target) {
+                const goalElement = `
+                    <div class="glass-effect p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold">${name}</h3>
+                            <span class="text-green-400 font-bold">$${current}/$${target}</span>
+                        </div>
+                        <div class="progress-bar mb-4">
+                            <div class="progress-fill" style="width: ${(current/target)*100}%"></div>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-400">${Math.round((current/target)*100)}% complete</span>
+                            <button class="text-blue-300 text-sm" onclick="addToGoal('${name}')">
+                                <i class="fas fa-plus-circle mr-1"></i>Add Money
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('goalsContainer').innerHTML += goalElement;
+                
+                // Clear form
+                document.getElementById('goalName').value = '';
+                document.getElementById('goalAmount').value = '';
+                document.getElementById('currentAmount').value = '';
+            }
+        }
+
+        function addToGoal(goalName) {
+            const amount = prompt(`How much would you like to add to "${goalName}"?`);
+            if (amount && !isNaN(amount)) {
+                alert(`Added $${amount} to ${goalName}`);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-coins text-2xl gradient-text"></i>
+                <h1 class="text-xl font-bold gradient-text">MoneyMate</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <span id="username" class="text-gray-300">Welcome!</span>
+                <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Your Dashboard</h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <a href="learn.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-graduation-cap text-2xl text-blue-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Learn & Earn</h3>
+                <p class="text-gray-400">Interactive financial lessons</p>
+            </a>
+
+            <a href="savings.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-piggy-bank text-2xl text-green-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Savings Goals</h3>
+                <p class="text-gray-400">Track your progress</p>
+            </a>
+
+            <a href="invest.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-yellow-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-chart-line text-2xl text-yellow-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Investment Simulator</h3>
+                <p class="text-gray-400">Practice investing safely</p>
+            </a>
+
+            <a href="gigs.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-briefcase text-2xl text-purple-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Teen Gigs</h3>
+                <p class="text-gray-400">Find safe opportunities</p>
+            </a>
+
+            <a href="budget.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-wallet text-2xl text-orange-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Budget Planner</h3>
+                <p class="text-gray-400">Manage weekly spending</p>
+            </a>
+
+            <a href="community.html" class="glass-effect p-6 rounded-2xl card-hover block text-center">
+                <div class="w-16 h-16 bg-pink-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-users text-2xl text-pink-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Community</h3>
+                <p class="text-gray-400">Join challenges & connect</p>
+            </a>
+        </div>
+
+        <div class="glass-effect p-6 rounded-2xl text-center">
+            <h3 class="text-xl font-semibold mb-4">Quick Stats</h3>
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <p class="text-2xl font-bold text-green-400">$250</p>
+                    <p class="text-sm text-gray-400">Total Saved</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-blue-400">3</p>
+                    <p class="text-sm text-gray-400">Modules Completed</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-purple-400">2</p>
+                    <p class="text-sm text-gray-400">Active Gigs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (!loggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            document.getElementById('username').textContent = `Welcome, ${username}!`;
+        });
+
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

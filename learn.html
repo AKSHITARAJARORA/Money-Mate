@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Learn & Earn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            height: 8px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="glass-effect p-4 mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="flex items-center space-x-2">
+                <i class="fas fa-arrow-left text-gray-300"></i>
+                <span class="text-gray-300">Back to Dashboard</span>
+            </a>
+            <h1 class="text-xl font-bold gradient-text">Learn & Earn</h1>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="glass-effect p-6 rounded-2xl mb-8">
+            <h2 class="text-2xl font-bold mb-4">Financial Learning Path</h2>
+            <p class="text-gray-400">Complete modules to earn rewards and improve your financial knowledge</p>
+        </div>
+
+        <div class="space-y-6">
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Budgeting Basics</h3>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">Complete</span>
+                </div>
+                <p class="text-gray-400 mb-4">Learn to create and manage your first budget with interactive exercises.</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+                <button class="btn-primary px-4 py-2 rounded-lg" onclick="reviewModule('Budgeting Basics')">
+                    <i class="fas fa-eye mr-2"></i>Review
+                </button>
+            </div>
+
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Saving Strategies</h3>
+                    <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">In Progress</span>
+                </div>
+                <p class="text-gray-400 mb-4">Discover smart ways to save money and build your emergency fund.</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 60%"></div>
+                </div>
+                <button class="btn-primary px-4 py-2 rounded-lg" onclick="startModule('Saving Strategies')">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Investing 101</h3>
+                    <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">Available</span>
+                </div>
+                <p class="text-gray-400 mb-4">Introduction to stocks, bonds, and building long-term wealth.</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <button class="btn-primary px-4 py-2 rounded-lg" onclick="startModule('Investing 101')">
+                    <i class="fas fa-lock-open mr-2"></i>Start Learning
+                </button>
+            </div>
+
+            <div class="glass-effect p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Digital Safety</h3>
+                    <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-sm">Locked</span>
+                </div>
+                <p class="text-gray-400 mb-4">Learn how to protect your financial information online and avoid scams.</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <button class="glass-effect px-4 py-2 rounded-lg border border-white/20 opacity-50 cursor-not-allowed">
+                    <i class="fas fa-lock mr-2"></i>Complete previous modules
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startModule(moduleName) {
+            alert(`Starting module: ${moduleName}\nThis would open the interactive lesson content.`);
+        }
+
+        function reviewModule(moduleName) {
+            alert(`Reviewing completed module: ${moduleName}`);
+        }
+    </script>
+</body>
+</html>
